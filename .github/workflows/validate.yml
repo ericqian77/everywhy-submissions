@@ -2,21 +2,34 @@ name: validate-submissions
 on:
   pull_request:
     paths: ['submissions/**']
+
+# pull_request (not pull_request_target): submitted pages run with a read-only token and
+# no secrets, so an untrusted page can't reach anything that matters.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    outputs:
+      dirs: ${{ steps.find.outputs.dirs }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
+      - name: Find changed submissions
+        id: find
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          dirs=$(git diff --name-only "$base" "$head" -- 'submissions/**' | awk -F/ 'NF>=3{print $1"/"$2}' | sort -u | tr '\n' ' ')
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
       - name: Validate changed submissions
         run: |
           set -e
-          base="${{ github.event.pull_request.base.sha }}"
-          head="${{ github.event.pull_request.head.sha }}"
-          dirs=$(git diff --name-only "$base" "$head" -- 'submissions/**' | awk -F/ 'NF>=3{print $1"/"$2}' | sort -u)
+          dirs="${{ steps.find.outputs.dirs }}"
           if [ -z "$dirs" ]; then echo "no submission dirs changed"; exit 0; fi
           fail=0
           for d in $dirs; do
@@ -29,3 +42,38 @@ jobs:
             node scripts/validate-course.js "$d/course.html" "$d/course.json" || fail=1
           done
           exit $fail
+
+  render:
+    needs: validate
+    if: needs.validate.outputs.dirs != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Install Playwright (outside the repo)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Render check
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          fail=0
+          mkdir -p render
+          echo "## Render check" >> "$GITHUB_STEP_SUMMARY"
+          for d in ${{ needs.validate.outputs.dirs }}; do
+            name=$(basename "$d")
+            node scripts/check-render.js "$d/course.html" --shots "render/$name" --report "render/$name.md" || fail=1
+            [ -f "render/$name.md" ] && cat "render/$name.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Screenshots: download the **render-screenshots** artifact from this run." >> "$GITHUB_STEP_SUMMARY"
+          exit $fail
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-screenshots
+          path: render/
+          retention-days: 30
