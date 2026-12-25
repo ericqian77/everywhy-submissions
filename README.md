@@ -1,6 +1,6 @@
 # everywhy-submissions
 
-Community course submissions for [everywhy.ai](https://everywhy.ai) ("拆解" / Disassemble) — the public inbox. Every PR here is a submission awaiting review; accepted content gets promoted to the everywhy.ai main site.
+Community course submissions for [everywhy.ai](https://everywhy.ai) — the public inbox. Every PR here is a submission awaiting review; accepted content gets promoted to the everywhy.ai main site.
 
 ## How to submit
 
@@ -26,11 +26,16 @@ Fork this repo, add your files under `submissions/<author>-<slug>/` as exactly t
 
 ## What to submit
 
-One course = one self-contained HTML + one `course.json`, per the [Disassemble Course Format spec](https://github.com/ericqian77/everywhy-skill/blob/main/SPEC.md). The easiest way to produce a valid course is the [everywhy-skill](https://github.com/ericqian77/everywhy-skill) — an agent-ready recipe for Claude Code / Codex / Cursor.
+One course = one self-contained HTML + one `course.json`, per the [everywhy course format spec](https://github.com/ericqian77/everywhy-skill/blob/main/SPEC.md). The easiest way to produce a valid course is the [everywhy-skill](https://github.com/ericqian77/everywhy-skill) — an agent-ready recipe for Claude Code / Codex / Cursor.
 
 ## Review
 
-Passing the validator proves *format* compliance only. Every submission is then reviewed for pedagogical correctness (math/physics independently re-derived) and content safety before publication. Reviews happen in PR comments; accepted courses are promoted to everywhy.ai and the PR is closed with a link to the live page.
+1. **Automatic checks** run on every PR: the format validator, and a render check that plays the course at phone and laptop width with reduced motion on and off. The results table is in the run's summary; screenshots are in its `render-screenshots` artifact.
+2. **Review**: the subject matter is re-derived independently, the course is walked in a browser, and it is scored on the [review scorecard](https://github.com/ericqian77/everywhy-skill/blob/main/references/review-scorecard.md) (five rows, 0 to 2 each). The score and its reasons are posted on the PR.
+3. **9/10 or more** (and no zero in correctness, plainness or pacing): the site owner approves, the course is published on everywhy.ai with your `author` name on it, and the PR is closed with a link to the live page.
+4. **Under 9**: you get a numbered list of concrete changes. Fix them and submit again; the new submission replaces this PR.
+
+`author` and `contact` are public. Use a nickname or handle, never a child's real name or an email address.
 
 ## License
 
@@ -38,8 +43,9 @@ By submitting, you agree to license your content under **CC BY-SA 4.0** (attribu
 
 ---
 
-`scripts/validate-course.js` is a copy of the validator from [everywhy-skill](https://github.com/ericqian77/everywhy-skill) (kept in sync manually); run it locally before submitting:
+`scripts/validate-course.js` and `scripts/check-render.js` are generated from the everywhy site's own tooling (the same copies ship in [everywhy-skill](https://github.com/ericqian77/everywhy-skill)); run them locally before submitting:
 
 ```bash
 node scripts/validate-course.js your-course.html course.json
+node scripts/check-render.js your-course.html --shots shots/   # needs Playwright
 ```
