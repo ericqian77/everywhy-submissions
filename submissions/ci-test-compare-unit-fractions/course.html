@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why is 1/8 smaller than 1/3?</title>
+<meta name="description" content="Share one snack bar with 3 friends, then with 8. Line the pieces up and see why a bigger bottom number means a smaller share." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Why is 1/8 smaller than 1/3?" />
+<meta property="og:description" content="Share one snack bar with 3 friends, then with 8. Line the pieces up and see why a bigger bottom number means a smaller share." />
+<meta property="og:image" content="https://everywhy.ai/assets/og/compare-unit-fractions.png" />
+<!-- dcf:social-meta:start -->
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Why is 1/8 smaller than 1/3?" />
+<meta name="twitter:description" content="Share one snack bar with 3 friends, then with 8. Line the pieces up on a ruler and bust the trap: a bigger bottom number means more sharers, so a smaller share." />
+<meta name="twitter:image" content="https://everywhy.ai/assets/og/compare-unit-fractions.png" />
+<!-- dcf:social-meta:end -->
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://everywhy.ai/pages/compare-unit-fractions.html" />
+<meta property="og:url" content="https://everywhy.ai/pages/compare-unit-fractions.html" />
+<link rel="icon" type="image/svg+xml" href="https://everywhy.ai/favicon.svg" />
+<style>
+  :root{
+    --ink:#2a2340;
+    --paper:#fffaf3;
+    --accent:#e8543a;
+    --accent-dark:#b93a24;
+    --blue:#3f7fe0;
+    --snack:#f6dcbc;
+    --choc:#8a5a3b;
+    --mint:#3cc4a0;
+    --yellow:#ffd24d;
+    --line:#e7dccd;
+    --soft:#fff1e8;
+    --shadow:0 16px 40px rgba(90,52,30,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 6%, rgba(255,210,77,.3) 0 6%, transparent 6.2%),
+      radial-gradient(circle at 90% 16%, rgba(63,127,224,.14) 0 7%, transparent 7.2%),
+      linear-gradient(180deg,#fff3ea 0,#fffaf3 40%,#f1fbf7 100%);
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.55;
+  }
+  button,a{font:inherit}
+  button{touch-action:manipulation;color:inherit}
+  button:focus-visible,a:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* stacked fraction */
+  .fr{display:inline-grid;grid-template-rows:auto 3px auto;justify-items:center;vertical-align:middle;line-height:1;font-weight:950;margin:0 .08em}
+  .fr::before{content:attr(data-n)}
+  .fr::after{content:attr(data-d);grid-row:3}
+  .fr i{grid-row:2;width:100%;min-width:.9em;height:3px;background:currentColor;border-radius:3px;margin:.08em 0}
+
+  .hero{min-height:88vh;display:grid;place-items:center;padding:88px 20px 50px;text-align:center}
+  .hero-inner{width:min(920px,100%)}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 15px;background:#fff;border:2px solid var(--yellow);border-radius:999px;font-size:.88rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+  h1{font-size:clamp(2.3rem,7.5vw,5.2rem);line-height:1.02;margin:24px auto 18px;letter-spacing:-.04em}
+  h1 .fr{font-size:.9em;color:var(--accent)}
+  h1 .fr.b{color:var(--blue)}
+  .lede{font-size:clamp(1.05rem,2.8vw,1.4rem);max-width:640px;margin:0 auto 28px}
+  .start-link{display:inline-block;color:#fff;background:var(--accent);padding:14px 25px;border-radius:18px;text-decoration:none;font-weight:900;box-shadow:0 7px 0 var(--accent-dark);transition:transform .18s,box-shadow .18s}
+  .start-link:hover{transform:translateY(2px);box-shadow:0 5px 0 var(--accent-dark)}
+
+  .section{padding:64px 16px 80px}
+  .section-heading{text-align:center;max-width:700px;margin:0 auto 28px}
+  .section-heading h2{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.05;margin:0 0 12px}
+  .section-heading p{font-size:1.08rem;margin:0}
+  .card{width:min(900px,100%);margin:auto;background:rgba(255,255,255,.94);border:3px solid #fff;border-radius:32px;box-shadow:var(--shadow);overflow:hidden}
+  .card-top{background:linear-gradient(120deg,var(--accent),#f08a3a);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .card-top strong{font-size:1.05rem}
+  .pill{font-size:.9rem;font-weight:800;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .progress{height:10px;background:#fde3d6;display:flex}
+  .progress span{flex:1;border-right:2px solid #fff;transition:background .3s}
+  .progress span.on{background:var(--yellow)}
+  .stage{padding:clamp(22px,4.5vw,44px);text-align:center}
+  .kicker{color:var(--accent);font-size:.88rem;font-weight:950;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
+  .stage h3{font-size:clamp(1.6rem,4.6vw,2.6rem);line-height:1.08;margin:0 auto 10px}
+  .stage-text{max-width:640px;margin:0 auto 20px;font-size:clamp(1rem,2.6vw,1.18rem);min-height:3em}
+
+  /* part 1: the snack bar */
+  .bar-zone{width:min(620px,100%);margin:0 auto}
+  .bar{display:grid;height:86px;border:5px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--snack);box-shadow:0 10px 0 rgba(42,35,64,.1)}
+  .bar.small{height:56px;border-width:4px;border-radius:16px;box-shadow:0 6px 0 rgba(42,35,64,.1)}
+  .piece{min-width:0;background:var(--snack);border-right:3px dashed rgba(42,35,64,.38);position:relative;transition:background .35s}
+  .piece:last-child{border-right:0}
+  .piece::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--choc);opacity:.55;box-shadow:-10px -12px 0 var(--choc),9px 11px 0 var(--choc)}
+  .bar.small .piece::after{width:6px;height:6px;margin:-3px;box-shadow:-7px -8px 0 var(--choc),6px 7px 0 var(--choc)}
+  .piece.yours{background:var(--accent)}
+  .piece.yours::after{background:#ffe9d9;opacity:.9;box-shadow:-10px -12px 0 #ffe9d9,9px 11px 0 #ffe9d9}
+  .bar.small .piece.yours::after{box-shadow:-7px -8px 0 #ffe9d9,6px 7px 0 #ffe9d9}
+  .piece.yours.blue{background:var(--blue)}
+
+  /* part 2: the sharers (one face under each piece) */
+  .faces{display:grid;margin-top:10px;min-height:42px}
+  .face{justify-self:center;width:min(34px,90%);aspect-ratio:1;border-radius:50%;background:#ffd9a8;border:3px solid var(--ink);position:relative;animation:pop .35s both}
+  .face::before{content:"";position:absolute;left:24%;right:24%;top:32%;height:18%;background:radial-gradient(circle at 15% 50%,var(--ink) 0 34%,transparent 38%),radial-gradient(circle at 85% 50%,var(--ink) 0 34%,transparent 38%)}
+  .face::after{content:"";position:absolute;left:30%;right:30%;top:56%;height:18%;border:2px solid var(--ink);border-top:0;border-radius:0 0 99px 99px}
+  .face.you{background:var(--yellow)}
+  .faces-label{font-size:.9rem;font-weight:850;margin-top:6px;min-height:1.4em}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+
+  /* part 3: the share rail (every piece lands here, left-aligned) */
+  .rail-wrap{width:min(620px,100%);margin:22px auto 0;text-align:left}
+  .rail-title{font-size:.82rem;font-weight:950;text-transform:uppercase;letter-spacing:.07em;color:#7a6c62;margin:0 0 6px}
+  .rail{position:relative;border-left:4px solid var(--ink);padding:6px 0;transition:height .45s}
+  .rrow{position:absolute;left:0;right:0;height:40px;transition:top .6s cubic-bezier(.3,.8,.3,1),opacity .4s,transform .45s}
+  .rrow.enter{opacity:0;transform:translateY(-34px)}
+  .rtrack{position:absolute;inset:4px 0;border:2px dashed #d8c8b6;border-left:0;border-radius:0 10px 10px 0}
+  .rpiece{position:absolute;left:0;top:4px;bottom:4px;background:var(--accent);border:3px solid var(--ink);border-left:0;border-radius:0 10px 10px 0;transition:width .45s}
+  .rrow.blue .rpiece{background:var(--blue)}
+  .rrow.ghost .rpiece{background:transparent;border-style:dashed}
+  .rlabel{position:absolute;top:50%;transform:translateY(-50%);margin-left:8px;font-size:.95rem;color:var(--ink);transition:opacity .3s}
+  .rlabel .fr{font-size:.88rem}
+  .rlabel.inside{margin-left:0;transform:translate(-100%,-50%);padding-right:8px;color:#fff}
+  .rrow.hide-label .rlabel{opacity:0}
+  .gap{position:absolute;top:50px;height:30px;border:3px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;opacity:0;transition:opacity .4s .5s}
+  .gap > span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:4px;font-size:.86rem;font-weight:900;background:var(--yellow);padding:2px 9px;border-radius:9px;margin-top:4px}
+  .gap.show{opacity:1}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;font-weight:800;margin-top:6px;min-height:1.4em}
+  .legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:2px solid var(--ink)}
+
+  .predict{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 18px}
+  .choice{border:3px solid var(--ink);background:#fff;border-radius:18px;padding:10px 20px;font-weight:950;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 0 rgba(42,35,64,.18);transition:transform .15s,background .2s}
+  .choice:hover:not(:disabled){transform:translateY(-2px)}
+  .choice .fr{font-size:1.25rem}
+  .choice[aria-pressed="true"]{background:var(--yellow)}
+  .choice.right{background:#d9f7ee;border-color:#18886b}
+  .choice.wrong{background:#ffe0da;border-color:var(--accent-dark)}
+  .choice:disabled{cursor:default}
+
+  /* the trap card */
+  .trap{position:relative;max-width:560px;margin:22px auto 0;padding:18px 20px;background:#fff;border:3px dashed var(--accent);border-radius:20px;font-size:1.12rem;font-weight:850}
+  .trap q{display:block;font-style:normal;quotes:none}
+  .trap .big{font-size:1.4em;color:var(--accent)}
+  .stamp{position:absolute;right:12px;top:-16px;background:var(--accent);color:#fff;font-weight:950;padding:4px 12px;border-radius:10px;transform:rotate(8deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .trap.busted .stamp{opacity:1;transform:rotate(8deg) scale(1)}
+  .trap.busted q{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:3px;opacity:.6}
+  .counts{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .trap.busted .counts{display:grid}
+  .count{background:var(--soft);border-radius:14px;padding:10px 8px;animation:drop .5s both}
+  .count:nth-child(2){animation-delay:.15s}
+  .count .mini-faces{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:6px 0 2px}
+  .count .mini-faces span{width:15px;height:15px;border-radius:50%;background:#ffd9a8;border:2px solid var(--ink)}
+  .count small{display:block;font-size:.9rem}
+  @keyframes drop{from{transform:translateY(-26px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+  .rewrite{display:none;margin-top:12px;font-size:1.1rem;color:#18886b}
+  .trap.busted .rewrite{display:block;animation:drop .5s .35s both}
+
+  .aha{max-width:620px;margin:22px auto 0;padding:16px 18px;border:3px solid var(--mint);background:#effcf7;border-radius:20px;font-size:1.06rem;font-weight:850}
+  .controls{display:flex;justify-content:center;gap:12px;padding:16px 20px 22px;background:#fff7f1;border-top:2px solid #fde3d6;flex-wrap:wrap}
+  .btn{border:0;border-radius:15px;padding:12px 20px;font-weight:900;cursor:pointer;transition:transform .16s,opacity .16s}
+  .btn:hover:not(:disabled){transform:translateY(-2px)}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .btn.back{background:#f1e6dd}
+  .btn.next{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-dark)}
+  .btn.play{background:var(--yellow);box-shadow:0 5px 0 #d2a900}
+  [hidden]{display:none!important}
+
+  /* play */
+  .play-sec{background:linear-gradient(180deg,rgba(63,127,224,.07),rgba(60,196,160,.13))}
+  .dots{display:flex;gap:8px;justify-content:center;padding:14px 16px 0}
+  .dot{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-weight:950;cursor:pointer}
+  .dot.current{background:var(--yellow)}
+  .dot.done{background:var(--mint);color:#fff}
+  .q{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:900;max-width:620px;margin:0 auto 16px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(620px,100%);margin:0 auto}
+  .opt{border:3px solid var(--ink);background:#fff;border-radius:20px;padding:14px;cursor:pointer;text-align:center;box-shadow:0 5px 0 rgba(42,35,64,.15);transition:transform .15s,background .2s}
+  .opt:hover:not(:disabled){transform:translateY(-2px)}
+  .opt .fr{font-size:1.6rem;margin-bottom:8px}
+  .opt small{display:block;font-weight:800;margin-top:8px}
+  .opt.right{background:#d9f7ee;border-color:#18886b}
+  .opt.wrong{background:#ffe0da;border-color:var(--accent-dark)}
+  .bubble{position:relative;max-width:520px;margin:0 auto 18px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;font-size:1.12rem;font-weight:850}
+  .bubble::after{content:"";position:absolute;left:38px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+  .who{font-weight:950;margin:0 0 4px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto}
+  .stack{display:flex;flex-direction:column;gap:10px;width:min(520px,100%);margin:0 auto}
+  .stack .choice{text-align:left}
+  .tiles{display:flex;gap:10px;justify-content:center;margin:6px auto 4px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .tile{width:clamp(62px,18vw,90px);height:clamp(78px,20vw,100px);border:3px solid var(--ink);background:#fff;border-radius:18px;font-size:1.7rem;cursor:grab;display:grid;place-items:center;box-shadow:0 5px 0 rgba(42,35,64,.15);touch-action:none;position:relative;z-index:1}
+  .tile.dragging{cursor:grabbing;z-index:5;box-shadow:0 14px 26px rgba(42,35,64,.25);transition:none}
+  .tile.settle{transition:transform .2s}
+  .ends{display:flex;justify-content:space-between;width:min(420px,100%);margin:0 auto;font-weight:900;font-size:.9rem;color:#7a6c62}
+  .hint{font-size:.9rem;color:#6f625a;margin:8px 0 0}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 14px}
+  .stepper button{width:52px;height:52px;border-radius:16px;border:0;background:var(--accent);color:#fff;font-size:1.6rem;font-weight:950;cursor:pointer}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed}
+  .stepper output{font-size:1.25rem;font-weight:950;min-width:120px}
+  .zone{position:absolute;top:-6px;bottom:-6px;background:repeating-linear-gradient(45deg,rgba(60,196,160,.22) 0 8px,rgba(60,196,160,.08) 8px 16px);border-left:3px solid #18886b;border-right:3px solid #18886b}
+  .zone span{position:absolute;bottom:6px;background:#fff;padding:0 5px;border-radius:6px;left:50%;transform:translateX(-50%);font-size:.78rem;font-weight:900;color:#18886b;white-space:nowrap}
+  .wholes{display:grid;gap:14px;width:min(620px,100%);margin:0 auto 16px;text-align:left}
+  .wholes p{margin:0 0 4px;font-weight:850}
+  .act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .feedback{max-width:620px;margin:16px auto 0;min-height:1.6em;font-weight:850;font-size:1.05rem;padding:0 6px}
+  .feedback.good{color:#13775e}
+  .feedback.bad{color:var(--accent-dark)}
+  .finish{max-width:620px;margin:18px auto 0;padding:14px 18px;border-radius:18px;background:var(--yellow);font-weight:900}
+
+  .recap{padding:80px 16px;text-align:center}
+  .recap-card{width:min(760px,100%);margin:auto;background:#fff;border:4px solid var(--yellow);border-radius:32px;padding:clamp(26px,6vw,50px);box-shadow:10px 12px 0 var(--mint)}
+  .recap-card h2{font-size:clamp(1.9rem,6vw,3.3rem);line-height:1.05;margin:16px 0 14px}
+  .rule{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0;text-align:center}
+  .rule div{padding:14px 10px;border-radius:18px;background:var(--soft);font-weight:850}
+  .rule strong{display:block;font-size:1.15rem}
+
+  .dz-back{position:fixed;left:14px;top:14px;z-index:20;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.94);border:2px solid rgba(232,84,58,.2);box-shadow:0 5px 18px rgba(90,52,30,.12);font-size:.82rem;font-weight:800}
+
+  @media(max-width:560px){
+    .opt-grid{gap:10px}.opt{padding:10px 8px}
+    .rule{grid-template-columns:1fr}
+    .card,.recap-card{border-radius:24px}
+    .stage{padding:22px 12px}
+    .bar{height:70px;border-width:4px;border-radius:18px}
+    .faces{min-height:30px}.face{border-width:2px}
+    .tiles{gap:6px}
+  }
+  @media(max-width:430px){.dz-back{position:absolute}.section{padding-left:10px;padding-right:10px}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+    #playAll{display:none}
+  }
+</style>
+<script type="application/ld+json" data-dcf-jsonld>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LearningResource",
+        "Article"
+      ],
+      "headline": "Why is 1/8 smaller than 1/3?",
+      "description": "Share one snack bar with 3 friends, then with 8. Line the pieces up on a ruler and bust the trap: a bigger bottom number means more sharers, so a smaller share.",
+      "image": "https://everywhy.ai/assets/og/compare-unit-fractions.png",
+      "url": "https://everywhy.ai/pages/compare-unit-fractions.html",
+      "inLanguage": "en",
+      "datePublished": "2026-10-23",
+      "learningResourceType": "Interactive Resource",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://everywhy.ai/#org",
+        "name": "everywhy",
+        "url": "https://everywhy.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://everywhy.ai/#org",
+        "name": "everywhy",
+        "url": "https://everywhy.ai/"
+      },
+      "about": "Math",
+      "isPartOf": [
+        {
+          "@type": "WebSite",
+          "@id": "https://everywhy.ai/#site",
+          "name": "everywhy",
+          "url": "https://everywhy.ai/"
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Ontario Grade 4 Math",
+          "url": "https://everywhy.ai/series/ontario-grade-4-math.html"
+        }
+      ],
+      "educationalLevel": [
+        "Grade 4"
+      ],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "everywhy",
+          "item": "https://everywhy.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ontario Grade 4 Math",
+          "item": "https://everywhy.ai/series/ontario-grade-4-math.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why is 1/8 smaller than 1/3?",
+          "item": "https://everywhy.ai/pages/compare-unit-fractions.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="https://everywhy.ai/" class="dz-back" aria-label="Back to all Everywhy lessons">← everywhy</a>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="eyebrow">🍫 Fair-Share Lab</div>
+      <h1 id="hero-title">Why is <span class="fr" role="img" data-n="1" data-d="8" aria-label="one eighth"><i></i></span> smaller than <span class="fr b" data-n="1" data-d="3" aria-label="one third"><i></i></span>?</h1>
+      <p class="lede">8 is bigger than 3. So how can one eighth be <em>smaller</em> than one third? Let’s share a snack bar and find out.</p>
+      <a class="start-link" href="#lab">Start sharing ↓</a>
+    </div>
+  </section>
+
+  <!-- PART 1 + 2: take it apart, put it back together -->
+  <section class="section" id="lab" aria-labelledby="lab-heading">
+    <header class="section-heading">
+      <h2 id="lab-heading">Same snack. Different number of friends.</h2>
+      <p>Press <strong>Next step</strong> to share the bar and watch where your piece lands.</p>
+    </header>
+    <div class="card">
+      <div class="card-top"><strong>🔬 Sharing experiment</strong><span class="pill" id="stepCount">Step 1 of 6</span></div>
+      <div class="progress" id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="stage">
+        <div aria-live="polite">
+          <p class="kicker" id="kicker"></p>
+          <h3 id="stageTitle"></h3>
+          <p class="stage-text" id="stageText"></p>
+        </div>
+        <div class="predict" id="predict" role="group" aria-label="Make a guess">
+          <button type="button" class="choice" data-guess="3" aria-pressed="false">I’d take <span class="fr" role="img" data-n="1" data-d="3" aria-label="one third"><i></i></span></button>
+          <button type="button" class="choice" data-guess="8" aria-pressed="false">I’d take <span class="fr" role="img" data-n="1" data-d="8" aria-label="one eighth"><i></i></span></button>
+        </div>
+        <div class="bar-zone">
+          <div class="bar" id="lessonBar" aria-hidden="true"></div>
+          <div class="faces" id="lessonFaces" aria-hidden="true"></div>
+          <div class="faces-label" id="facesLabel"></div>
+        </div>
+        <div class="rail-wrap" id="lessonRailWrap">
+          <p class="rail-title">Your piece, lined up from the same starting edge</p>
+          <div class="rail" id="lessonRail" aria-hidden="true"></div>
+          <div class="legend" id="lessonLegend"></div>
+          <p class="sr" id="railSr"></p>
+        </div>
+        <div class="trap" id="trap" hidden>
+          <span class="stamp" aria-hidden="true">✗ TRAP</span>
+          <q>“<span class="big">8</span> is bigger than <span class="big">3</span>, so <span class="fr" role="img" data-n="1" data-d="8" aria-label="one eighth"><i></i></span> must be bigger!”</q>
+          <div class="counts">
+            <div class="count"><strong class="big">8</strong><div class="mini-faces" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><small>= 8 people sharing</small></div>
+            <div class="count"><strong class="big">3</strong><div class="mini-faces" aria-hidden="true"><span></span><span></span><span></span></div><small>= 3 people sharing</small></div>
+          </div>
+          <div class="rewrite">8 is more <u>people</u>. More people → smaller piece.<br>So <span class="fr" role="img" data-n="1" data-d="8" aria-label="one eighth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="3" aria-label="one third"><i></i></span></div>
+        </div>
+        <div class="aha" id="aha" hidden></div>
+      </div>
+      <div class="controls">
+        <button class="btn back" id="prevStep" type="button">← Back</button>
+        <button class="btn next" id="nextStep" type="button">Next step →</button>
+        <button class="btn play" id="playAll" type="button">▶ Play all</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 3: play -->
+  <section class="section play-sec" id="play" aria-labelledby="play-heading">
+    <header class="section-heading">
+      <h2 id="play-heading">Your turn: 5 sharing challenges</h2>
+      <p>Same snack bars, same ruler. Can you dodge the trap every time?</p>
+    </header>
+    <div class="card">
+      <div class="card-top"><strong>🎯 Challenge</strong><span class="pill" id="playCount">0 of 5 done</span></div>
+      <div class="dots" id="dots" role="group" aria-label="Choose a challenge"></div>
+      <div class="stage" id="challenge"></div>
+      <div class="controls">
+        <button class="btn back" id="prevCh" type="button">← Previous</button>
+        <button class="btn next" id="nextCh" type="button">Next challenge →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="recap" aria-labelledby="recap-heading">
+    <div class="recap-card">
+      <div class="eyebrow">⭐ You beat the trap</div>
+      <h2 id="recap-heading">The bottom number counts the sharers.</h2>
+      <div class="rule">
+        <div><strong>Same whole</strong>Share the same snack</div>
+        <div><strong>More sharers</strong>Bigger bottom number</div>
+        <div><strong>Smaller share</strong>Smaller fraction</div>
+      </div>
+      <p>So <span class="fr" role="img" data-n="1" data-d="10" aria-label="one tenth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="8" aria-label="one eighth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="6" aria-label="one sixth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="5" aria-label="one fifth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="4" aria-label="one fourth"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="3" aria-label="one third"><i></i></span> &lt; <span class="fr" role="img" data-n="1" data-d="2" aria-label="one half"><i></i></span> — as long as it’s the same whole.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="dz-end">
+  <p>Split it up, lined it up — the trap is busted.</p>
+  <nav>
+    <a href="https://everywhy.ai/">← All lessons</a>
+    <a href="https://everywhy.ai/pages/fractions-past-one.html">Keep going: Can a fraction be bigger than 1? →</a>
+  </nav>
+</footer>
+<style>
+  .dz-end{padding:30px 20px 70px;text-align:center;color:#6f625a}
+  .dz-end nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .dz-end a{font-weight:900;color:var(--accent-dark);text-decoration:none;background:#fff;padding:9px 18px;border-radius:99px;border:1px solid rgba(232,84,58,.2);box-shadow:0 4px 14px rgba(90,52,30,.1);transition:transform .15s ease}
+  .dz-end a:hover{transform:translateY(-1px)}
+</style>
+
+<!-- All of the lesson's math lives here; scripts/verify-compare-unit-fractions.js
+     runs this block on its own and re-derives every answer a different way. -->
+<script id="dz-model">
+(function(){
+  "use strict";
+  // Ontario Grade 4 (B1.5) limits the number of sharers to these.
+  var SHARERS = [2, 3, 4, 5, 6, 8, 10];
+  // Compare n1/d1 with n2/d2 by cross-multiplying whole numbers (no decimals).
+  // Returns 1 if the first is bigger, -1 if smaller, 0 if equal.
+  function cmp(n1, d1, n2, d2){
+    var a = n1 * d2, b = n2 * d1;
+    return a > b ? 1 : a < b ? -1 : 0;
+  }
+  // One share when a sharers split the same whole, against b sharers: 1/a vs 1/b.
+  function cmpUnit(a, b){ return cmp(1, a, 1, b); }
+  // Width of one share on the ruler, as a percent of the whole.
+  function sharePct(n, wholePct){ return (wholePct === undefined ? 100 : wholePct) / n; }
+
+  var challenges = [
+    { id: "bigger", options: [4, 6], answer: 4 },
+    { id: "trap", claim: { said: 10, than: 5 }, samRight: false,
+      reasons: [
+        "It tells how big your piece is.",
+        "It tells how many people share the snack.",
+        "It tells how many pieces you get."
+      ], reason: 1 },
+    { id: "order", start: [3, 8, 2, 5], answer: [8, 5, 3, 2] },
+    { id: "between", start: 2, smaller: 4, bigger: 8, answers: [5, 6] },
+    { id: "wholes", mia: { whole: 3, sharers: 2 }, leo: { whole: 10, sharers: 4 }, answer: "leo" }
+  ];
+
+  var judge = {
+    bigger: function(ch, pick){
+      var other = ch.options[0] === pick ? ch.options[1] : ch.options[0];
+      return cmpUnit(pick, other) > 0;
+    },
+    trapVerdict: function(ch, saysSamRight){
+      var samIsRight = cmpUnit(ch.claim.said, ch.claim.than) > 0;
+      return saysSamRight === samIsRight;
+    },
+    trapReason: function(ch, i){ return i === ch.reason; },
+    // Smallest share first: every share must be smaller than the next one.
+    order: function(ch, seq){
+      for (var i = 0; i + 1 < seq.length; i++) if (cmpUnit(seq[i], seq[i + 1]) >= 0) return false;
+      return true;
+    },
+    // 1/n must be smaller than 1/smaller and bigger than 1/bigger.
+    between: function(ch, n){
+      return cmpUnit(n, ch.smaller) < 0 && cmpUnit(n, ch.bigger) > 0;
+    },
+    // Each kid gets (their whole) / (their sharers); compare those directly.
+    wholes: function(ch, who){
+      var c = cmp(ch.mia.whole, ch.mia.sharers, ch.leo.whole, ch.leo.sharers);
+      var winner = c > 0 ? "mia" : c < 0 ? "leo" : "same";
+      return who === winner;
+    }
+  };
+
+  window.DZ_MODEL = { SHARERS: SHARERS, cmp: cmp, cmpUnit: cmpUnit, sharePct: sharePct,
+    challenges: challenges, judge: judge,
+    lessonShares: [3, 8], wall: [2, 3, 4, 5, 6, 8, 10],
+    wholePctSmall: 30 };
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var M = window.DZ_MODEL;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WORDS = {2:'half',3:'third',4:'fourth',5:'fifth',6:'sixth',8:'eighth',10:'tenth'};
+  function fr(n, d){ return '<span class="fr" role="img" data-n="' + n + '" data-d="' + d + '" aria-label="' + (n === 1 ? 'one ' : n + ' ') + WORDS[d] + '"><i></i></span>'; }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- the three parts ---------- */
+  function buildBar(el, n, opts){
+    opts = opts || {};
+    el.innerHTML = '';
+    el.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
+    for (var i = 0; i < n; i++){
+      var p = document.createElement('div');
+      p.className = 'piece' + (i === 0 && opts.yours ? ' yours' + (opts.blue ? ' blue' : '') : '');
+      el.appendChild(p);
+    }
+  }
+  function buildFaces(el, n){
+    el.innerHTML = '';
+    el.style.gridTemplateColumns = 'repeat(' + Math.max(n, 1) + ', minmax(0, 1fr))';
+    for (var i = 0; i < n; i++){
+      var f = document.createElement('div');
+      f.className = 'face' + (i === 0 ? ' you' : '');
+      f.style.animationDelay = (i * 0.04) + 's';
+      el.appendChild(f);
+    }
+  }
+  var ROW = 48;
+  // rows: [{key, n, slot, cls, wholePct, label}]  slot = which line of the ruler
+  function setRail(el, rows, extra){
+    var seen = {};
+    var slots = 0;
+    rows.forEach(function(r){
+      seen[r.key] = true;
+      slots = Math.max(slots, r.slot + 1);
+      var row = el.querySelector('[data-key="' + r.key + '"]');
+      var fresh = !row;
+      if (fresh){
+        row = document.createElement('div');
+        row.dataset.key = r.key;
+        row.innerHTML = '<div class="rtrack"></div><div class="rpiece"></div><span class="rlabel"></span>';
+        row.className = 'rrow enter';
+        el.appendChild(row);
+      }
+      var pct = M.sharePct(r.n, r.wholePct);
+      row.style.top = (6 + r.slot * ROW) + 'px';
+      row.querySelector('.rtrack').style.width = (r.wholePct === undefined ? 100 : r.wholePct) + '%';
+      row.querySelector('.rpiece').style.width = pct + '%';
+      var lab = row.querySelector('.rlabel');
+      lab.innerHTML = r.label || fr(1, r.n);
+      lab.style.left = pct + '%';
+      lab.className = 'rlabel';
+      row.className = 'rrow' + (fresh ? ' enter' : '') + (r.cls ? ' ' + r.cls : '');
+      if (fresh){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ row.classList.remove('enter'); }); }); }
+    });
+    Array.prototype.slice.call(el.querySelectorAll('.rrow')).forEach(function(row){
+      if (!seen[row.dataset.key]) row.remove();
+    });
+    var old = el.querySelector('.gap'); if (old) old.remove();
+    var oldZone = el.querySelector('.zone'); if (oldZone) oldZone.remove();
+    if (extra && extra.gap){
+      var g = document.createElement('div');
+      g.className = 'gap';
+      g.style.left = extra.gap.from + '%';
+      g.style.width = (extra.gap.to - extra.gap.from) + '%';
+      g.innerHTML = '<span>' + extra.gap.text + '</span>';
+      el.appendChild(g);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.classList.add('show'); }); });
+      slots = Math.max(slots, 2);
+    }
+    if (extra && extra.zone){
+      var z = document.createElement('div');
+      z.className = 'zone';
+      z.style.left = extra.zone.from + '%';
+      z.style.width = (extra.zone.to - extra.zone.from) + '%';
+      z.innerHTML = '<span>' + extra.zone.text + '</span>';
+      el.insertBefore(z, el.firstChild);
+    }
+    el.style.height = (12 + Math.max(slots, 1) * ROW + (extra && extra.gap ? 44 : 0) + (extra && extra.zone ? 24 : 0)) + 'px';
+  }
+
+  /* ---------- part 1 + 2: guided story ---------- */
+  var bar = $('lessonBar'), faces = $('lessonFaces'), facesLabel = $('facesLabel');
+  var rail = $('lessonRail'), legend = $('lessonLegend'), railSr = $('railSr');
+  var trap = $('trap'), aha = $('aha'), predict = $('predict');
+  var guess = null;
+  var THIRD = M.sharePct(3), EIGHTH = M.sharePct(8);
+
+  var steps = [
+    { k: 'Make a guess', t: 'One snack bar. Which share would you pick?',
+      d: 'You can have one third of this bar, or one eighth of it. Which one gives you more snack? Pick one, then press Next.',
+      n: 1, rows: [] },
+    { k: 'Share with 3', t: '3 people share the bar.',
+      d: 'Cut it into 3 equal pieces, one for each person. Your piece is one third. It drops onto the ruler.',
+      n: 3, rows: [{ key: 'a', n: 3, slot: 0 }] },
+    { k: 'Share with 8', t: 'Now 8 people share the same bar.',
+      d: 'Same bar, same length. This time it’s cut into 8 equal pieces, one for each person. Your piece is one eighth.',
+      n: 8, blue: true, rows: [{ key: 'a', n: 3, slot: 0 }, { key: 'b', n: 8, slot: 1, cls: 'blue' }] },
+    { k: 'Uh-oh, a trap', t: 'Lots of people think this…',
+      d: 'It sounds right, doesn’t it? Bigger number, bigger fraction. Look at the ruler before you decide.',
+      n: 8, blue: true, rows: [{ key: 'a', n: 3, slot: 0 }, { key: 'b', n: 8, slot: 1, cls: 'blue' }], trap: true },
+    { k: 'Put it back together', t: 'The 8 counts people, not snack.',
+      d: '', n: 8, blue: true, merged: true,
+      rows: [{ key: 'a', n: 3, slot: 0 }, { key: 'b', n: 8, slot: 0, cls: 'blue' }], trap: true, busted: true },
+    { k: 'The whole staircase', t: 'More sharers, smaller share. Every time.',
+      d: 'Share the same bar with 2, 3, 4, 5, 6, 8, then 10 people. Each time your piece lands on the ruler, it gets shorter.',
+      n: 10, wall: true }
+  ];
+  var step = 0, timer = 0;
+
+  function renderStep(){
+    var s = steps[step];
+    $('kicker').textContent = s.k;
+    $('stageTitle').textContent = s.t;
+    var d = s.d;
+    if (s.busted){
+      d = 'Look at the faces: 8 is the number of people sharing. More people means each piece is smaller, so one eighth is less than one third. ';
+      if (guess === 3) d += 'You guessed one third — you dodged the trap!';
+      else if (guess === 8) d += 'You guessed one eighth — that’s the trap almost everyone falls into. Now you know why.';
+    }
+    $('stageText').textContent = d;
+    $('stepCount').textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
+    Array.prototype.forEach.call(document.querySelectorAll('#progress span'), function(b, i){ b.classList.toggle('on', i <= step); });
+    predict.hidden = step !== 0;
+
+    buildBar(bar, s.n, { yours: s.n > 1, blue: s.blue });
+    buildFaces(faces, s.n > 1 ? s.n : 0);
+    facesLabel.textContent = s.n > 1 ? s.n + ' people share · 1 piece each · yellow face = you' : 'One whole snack bar, not cut yet';
+
+    var rows = s.rows;
+    if (s.wall){
+      rows = M.wall.map(function(n, i){ return { key: 'w' + n, n: n, slot: i, cls: n === 8 ? 'blue' : '' }; });
+    }
+    var extra = s.merged ? { gap: { from: EIGHTH, to: THIRD, text: 'extra snack with ' + fr(1, 3) } } : null;
+    setRail(rail, rows, extra);
+    if (s.merged){
+      // label the eighth inside its own piece once it sits on top of the third
+      var lb = rail.querySelector('[data-key="b"] .rlabel');
+      lb.classList.add('inside');
+    }
+    legend.innerHTML = (rows.length === 2) ?
+      '<span><b style="background:var(--accent)"></b>' + fr(1, 3) + ' share</span><span><b style="background:var(--blue)"></b>' + fr(1, 8) + ' share</span>' : '';
+    railSr.textContent = rows.length ? 'On the ruler: ' + rows.map(function(r){ return 'one ' + WORDS[r.n] + ' is ' + Math.round(M.sharePct(r.n)) + ' percent of the bar'; }).join('; ') + '.' : '';
+
+    trap.hidden = !s.trap;
+    trap.classList.toggle('busted', !!s.busted);
+    aha.hidden = !(s.busted || s.wall);
+    aha.innerHTML = s.wall ?
+      '✨ The bottom number tells <strong>how many people share</strong>. More sharers → smaller share. So ' + fr(1, 10) + ' is the smallest and ' + fr(1, 2) + ' is the biggest.' :
+      '✨ Aha! ' + fr(1, 8) + ' &lt; ' + fr(1, 3) + ' because <strong>8 people</strong> split the bar, not 3. Same snack, more sharers, smaller piece.';
+
+    $('prevStep').disabled = step === 0;
+    $('nextStep').disabled = step === steps.length - 1;
+    $('nextStep').textContent = step === 3 ? 'Bust the trap! ✨' : 'Next step →';
+    $('playAll').textContent = step === steps.length - 1 ? '↻ Play again' : '▶ Play all';
+  }
+  function stop(){ if (timer){ clearTimeout(timer); timer = 0; } }
+  $('prevStep').addEventListener('click', function(){ stop(); step = Math.max(0, step - 1); renderStep(); });
+  $('nextStep').addEventListener('click', function(){ stop(); step = Math.min(steps.length - 1, step + 1); renderStep(); });
+  $('playAll').addEventListener('click', function(){
+    if (reduceMotion) return;
+    stop(); step = 0; renderStep();
+    (function advance(){
+      timer = setTimeout(function(){
+        if (step < steps.length - 1){ step++; renderStep(); advance(); } else { timer = 0; }
+      }, step === 3 || step === 4 ? 4800 : 3400);
+    })();
+  });
+  Array.prototype.forEach.call(predict.querySelectorAll('.choice'), function(b){
+    b.addEventListener('click', function(){
+      guess = +b.dataset.guess;
+      Array.prototype.forEach.call(predict.querySelectorAll('.choice'), function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+
+  /* ---------- part 3: play ---------- */
+  var KEY = 'everywhy:compare-unit-fractions:done';
+  var done = [false, false, false, false, false];
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.length === 5) done = saved.map(Boolean); } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  var cur = 0;
+  var box = $('challenge');
+  var dots = $('dots');
+  for (var i = 0; i < 5; i++){
+    var dt = document.createElement('button');
+    dt.type = 'button'; dt.className = 'dot'; dt.textContent = i + 1;
+    dt.addEventListener('click', (function(j){ return function(){ cur = j; renderCh(); }; })(i));
+    dots.appendChild(dt);
+  }
+  function markDone(){
+    done[cur] = true; save(); paintDots();
+  }
+  function paintDots(){
+    var count = 0;
+    Array.prototype.forEach.call(dots.children, function(d, i){
+      d.classList.toggle('done', done[i]); d.classList.toggle('current', i === cur);
+      d.setAttribute('aria-label', 'Challenge ' + (i + 1) + (done[i] ? ', done' : '') + (i === cur ? ', current' : ''));
+      if (done[i]) count++;
+    });
+    $('playCount').textContent = count + ' of 5 done';
+    var fin = box.querySelector('.finish');
+    if (count === 5 && !fin){
+      fin = document.createElement('div'); fin.className = 'finish';
+      fin.textContent = '🏆 All 5 done! You can spot the bigger-bottom-number trap.';
+      box.appendChild(fin);
+    }
+  }
+  function feedback(ok, html){
+    var f = box.querySelector('.feedback');
+    f.className = 'feedback ' + (ok ? 'good' : 'bad');
+    f.innerHTML = (ok ? '✅ ' : '🤔 ') + html;
+  }
+  function head(title, q){
+    return '<p class="kicker">Challenge ' + (cur + 1) + ' · ' + title + '</p><p class="q">' + q + '</p>';
+  }
+  var railBlock = '<div class="rail-wrap"><p class="rail-title">The ruler</p><div class="rail" aria-hidden="true"></div></div>';
+  var fbBlock = '<p class="feedback" aria-live="polite"></p>';
+
+  var renderers = [
+    // 1. bigger share
+    function(ch){
+      var a = ch.options[0], b = ch.options[1];
+      box.innerHTML = head('Bigger share?', 'Two bars the same size. Which share is bigger?') +
+        '<div class="opt-grid">' + ch.options.map(function(n){
+          return '<button type="button" class="opt" data-n="' + n + '">' + fr(1, n) + '<div class="bar small" aria-hidden="true"></div><small>' + n + ' people share</small></button>';
+        }).join('') + '</div>' + railBlock + fbBlock;
+      var r = box.querySelector('.rail');
+      box.querySelector('.rail-wrap').hidden = true;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'), function(o){
+        buildBar(o.querySelector('.bar'), +o.dataset.n, { yours: true, blue: +o.dataset.n === b });
+        o.addEventListener('click', function(){
+          var pick = +o.dataset.n, ok = M.judge.bigger(ch, pick);
+          Array.prototype.forEach.call(box.querySelectorAll('.opt'), function(x){ x.classList.remove('right', 'wrong'); });
+          o.classList.add(ok ? 'right' : 'wrong');
+          box.querySelector('.rail-wrap').hidden = false;
+          setRail(r, [{ key: 'a', n: a, slot: 0 }, { key: 'b', n: b, slot: 1, cls: 'blue' }]);
+          if (ok){ markDone(); feedback(true, 'Yes! ' + a + ' people get bigger pieces than ' + b + ' people. ' + fr(1, a) + ' &gt; ' + fr(1, b) + '.'); }
+          else feedback(false, 'Check the ruler: the ' + fr(1, b) + ' piece is shorter. More sharers → smaller share. Try the other one.');
+        });
+      });
+    },
+    // 2. spot the trap
+    function(ch){
+      var big = ch.claim.said, small = ch.claim.than;
+      box.innerHTML = head('Spot the trap', 'Sam says:') +
+        '<p class="who">🧢 Sam</p><div class="bubble">“' + fr(1, big) + ' is bigger than ' + fr(1, small) + ', because ' + big + ' is bigger than ' + small + '.”</div>' +
+        '<div class="act" role="group" aria-label="Is Sam right?"><button type="button" class="choice" data-v="1">Sam is right</button><button type="button" class="choice" data-v="0">Sam fell in the trap</button></div>' +
+        '<div class="reason" hidden><p class="q" style="margin-top:18px">So what does the <strong>' + big + '</strong> in ' + fr(1, big) + ' tell us?</p><div class="stack">' +
+        ch.reasons.map(function(t, i){ return '<button type="button" class="choice" data-r="' + i + '">' + t + '</button>'; }).join('') + '</div></div>' +
+        railBlock + fbBlock;
+      var r = box.querySelector('.rail');
+      box.querySelector('.rail-wrap').hidden = true;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-v]'), function(b){
+        b.addEventListener('click', function(){
+          var ok = M.judge.trapVerdict(ch, b.dataset.v === '1');
+          Array.prototype.forEach.call(box.querySelectorAll('[data-v]'), function(x){ x.classList.remove('right', 'wrong'); });
+          b.classList.add(ok ? 'right' : 'wrong');
+          box.querySelector('.rail-wrap').hidden = false;
+          setRail(r, [{ key: 'a', n: small, slot: 0 }, { key: 'b', n: big, slot: 1, cls: 'blue' }]);
+          if (ok){ box.querySelector('.reason').hidden = false; feedback(true, 'Right, it’s the trap! The ruler shows ' + fr(1, big) + ' is <em>shorter</em>. One more question below.'); }
+          else feedback(false, 'Look at the ruler: the ' + fr(1, big) + ' piece is shorter than ' + fr(1, small) + '. Sam fell for it. Try again.');
+        });
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function(b){
+        b.addEventListener('click', function(){
+          var ok = M.judge.trapReason(ch, +b.dataset.r);
+          Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function(x){ x.classList.remove('right', 'wrong'); });
+          b.classList.add(ok ? 'right' : 'wrong');
+          if (ok){ markDone(); feedback(true, 'Exactly. ' + big + ' people share, so each piece is small. The bottom number counts sharers, not snack.'); }
+          else feedback(false, +b.dataset.r === 2 ? 'Each person gets just 1 piece. Who is the ' + big + ' counting?' : 'If it told the size, ' + fr(1, big) + ' would be bigger — but the ruler says no. Try again.');
+        });
+      });
+    },
+    // 3. line them up (drag or keyboard)
+    function(ch){
+      var seq = ch.start.slice();
+      box.innerHTML = head('Line them up', 'Drag the shares so they go from <u>smallest</u> to <u>biggest</u>.') +
+        '<div class="ends" aria-hidden="true"><span>smallest</span><span>biggest</span></div><div class="tiles" id="tiles" role="list"></div>' +
+        '<p class="hint">Keyboard: focus a card, then press ← or → to move it.</p>' +
+        '<div class="act"><button type="button" class="btn next" id="checkOrder">Check my order</button></div>' + railBlock + fbBlock;
+      var tiles = box.querySelector('#tiles'), r = box.querySelector('.rail');
+      box.querySelector('.rail-wrap').hidden = true;
+      function draw(focusN){
+        tiles.innerHTML = '';
+        seq.forEach(function(n, i){
+          var t = document.createElement('button');
+          t.type = 'button'; t.className = 'tile'; t.dataset.n = n; t.setAttribute('role', 'listitem');
+          t.setAttribute('aria-label', 'one ' + WORDS[n] + ', position ' + (i + 1) + ' of ' + seq.length);
+          t.innerHTML = fr(1, n);
+          tiles.appendChild(t);
+          if (n === focusN) t.focus();
+        });
+      }
+      function move(n, dir){
+        var i = seq.indexOf(n), j = i + dir;
+        if (j < 0 || j >= seq.length) return;
+        seq[i] = seq[j]; seq[j] = n; draw(n);
+        box.querySelector('.feedback').textContent = 'Moved one ' + WORDS[n] + ' to position ' + (j + 1) + '.';
+        box.querySelector('.feedback').className = 'feedback';
+      }
+      tiles.addEventListener('keydown', function(e){
+        var t = e.target.closest('.tile'); if (!t) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); move(+t.dataset.n, e.key === 'ArrowLeft' ? -1 : 1); }
+      });
+      // pointer drag (mouse + touch)
+      var drag = null;
+      tiles.addEventListener('pointerdown', function(e){
+        var t = e.target.closest('.tile'); if (!t) return;
+        drag = { t: t, x0: e.clientX, n: +t.dataset.n };
+        t.setPointerCapture(e.pointerId); t.classList.add('dragging');
+      });
+      tiles.addEventListener('pointermove', function(e){
+        if (!drag) return;
+        drag.dx = e.clientX - drag.x0;
+        drag.t.style.transform = 'translate(' + drag.dx + 'px,-6px)';
+      });
+      function drop(){
+        if (!drag) return;
+        var mid = drag.t.getBoundingClientRect(); var cx = mid.left + mid.width / 2;
+        var others = Array.prototype.filter.call(tiles.children, function(x){ return x !== drag.t; });
+        var idx = 0;
+        others.forEach(function(o){ var b = o.getBoundingClientRect(); if (cx > b.left + b.width / 2) idx++; });
+        var n = drag.n; drag = null;
+        if (idx !== seq.indexOf(n)){
+          seq.splice(seq.indexOf(n), 1); seq.splice(idx, 0, n);
+        }
+        draw();
+      }
+      tiles.addEventListener('pointerup', drop);
+      tiles.addEventListener('pointercancel', drop);
+      draw();
+      box.querySelector('#checkOrder').addEventListener('click', function(){
+        var ok = M.judge.order(ch, seq);
+        box.querySelector('.rail-wrap').hidden = false;
+        setRail(r, seq.map(function(n, i){ return { key: 'o' + n, n: n, slot: i, cls: i % 2 ? 'blue' : '' }; }));
+        if (ok){ markDone(); feedback(true, 'Perfect staircase! More sharers sit on the small end: ' + seq.map(function(n){ return fr(1, n); }).join(' &lt; ')); }
+        else {
+          var bad = 0; while (M.cmpUnit(seq[bad], seq[bad + 1]) < 0) bad++;
+          feedback(false, fr(1, seq[bad]) + ' comes before ' + fr(1, seq[bad + 1]) + ', but ' + seq[bad] + ' people get bigger pieces than ' + seq[bad + 1] + ' people. Look at the ruler and swap them.');
+        }
+      });
+    },
+    // 4. between 1/8 and 1/4
+    function(ch){
+      var list = M.SHARERS, k = list.indexOf(ch.start);
+      box.innerHTML = head('Not too big, not too small', 'Change how many people share, so your piece is <u>smaller</u> than ' + fr(1, ch.smaller) + ' but <u>bigger</u> than ' + fr(1, ch.bigger) + '.') +
+        '<div class="bar-zone"><div class="bar small" aria-hidden="true"></div><div class="faces" aria-hidden="true"></div></div>' +
+        '<div class="stepper"><button type="button" id="fewer" aria-label="Fewer people">−</button><output id="howMany" aria-live="polite"></output><button type="button" id="more" aria-label="More people">+</button></div>' +
+        '<div class="act"><button type="button" class="btn next" id="checkBetween">Check</button></div>' + railBlock + fbBlock;
+      var r = box.querySelector('.rail');
+      function draw(){
+        var n = list[k];
+        buildBar(box.querySelector('.bar'), n, { yours: true });
+        buildFaces(box.querySelector('.faces'), n);
+        box.querySelector('#howMany').innerHTML = n + ' people → ' + fr(1, n);
+        box.querySelector('#fewer').disabled = k === 0;
+        box.querySelector('#more').disabled = k === list.length - 1;
+        setRail(r, [{ key: 'g4', n: ch.smaller, slot: 0, cls: 'ghost' }, { key: 'you', n: n, slot: 1, label: 'you: ' + fr(1, n) }, { key: 'g8', n: ch.bigger, slot: 2, cls: 'ghost' }],
+          { zone: { from: M.sharePct(ch.bigger), to: M.sharePct(ch.smaller), text: 'aim here' } });
+      }
+      box.querySelector('#fewer').addEventListener('click', function(){ k = Math.max(0, k - 1); draw(); });
+      box.querySelector('#more').addEventListener('click', function(){ k = Math.min(list.length - 1, k + 1); draw(); });
+      box.querySelector('#checkBetween').addEventListener('click', function(){
+        var n = list[k];
+        if (M.judge.between(ch, n)){
+          markDone();
+          var other = ch.answers.filter(function(x){ return x !== n; })[0];
+          feedback(true, 'Yes! ' + fr(1, n) + ' fits. (' + other + ' people would work too.)');
+        } else if (n === ch.smaller || n === ch.bigger){
+          feedback(false, 'That’s exactly ' + fr(1, n) + '. We need a share in between, not on the edge.');
+        } else if (M.cmpUnit(n, ch.smaller) > 0){
+          feedback(false, fr(1, n) + ' is bigger than ' + fr(1, ch.smaller) + '. Add more people to make each piece smaller.');
+        } else {
+          feedback(false, fr(1, n) + ' is smaller than ' + fr(1, ch.bigger) + '. Too many people! Take some away.');
+        }
+      });
+      draw();
+    },
+    // 5. same whole?
+    function(ch){
+      var W = M.wholePctSmall;
+      box.innerHTML = head('Same snack?', 'Mia gets ' + fr(1, ch.mia.sharers) + ' of a <strong>tiny</strong> cookie bar. Leo gets ' + fr(1, ch.leo.sharers) + ' of a <strong>giant</strong> snack bar. Who gets more?') +
+        '<div class="wholes"><div><p>Mia’s tiny bar, ' + ch.mia.sharers + ' people share</p><div class="bar small" id="miaBar" style="width:' + W + '%" aria-hidden="true"></div></div>' +
+        '<div><p>Leo’s giant bar, ' + ch.leo.sharers + ' people share</p><div class="bar small" id="leoBar" aria-hidden="true"></div></div></div>' +
+        '<div class="act" role="group" aria-label="Who gets more?"><button type="button" class="choice" data-w="mia">Mia</button><button type="button" class="choice" data-w="leo">Leo</button><button type="button" class="choice" data-w="same">The same</button></div>' +
+        railBlock + fbBlock;
+      buildBar(box.querySelector('#miaBar'), ch.mia.sharers, { yours: true });
+      buildBar(box.querySelector('#leoBar'), ch.leo.sharers, { yours: true, blue: true });
+      var r = box.querySelector('.rail');
+      box.querySelector('.rail-wrap').hidden = true;
+      // the giant bar is the full ruler; the tiny bar is W% of it (W / 100 = mia.whole / leo.whole)
+      Array.prototype.forEach.call(box.querySelectorAll('[data-w]'), function(b){
+        b.addEventListener('click', function(){
+          var ok = M.judge.wholes(ch, b.dataset.w);
+          Array.prototype.forEach.call(box.querySelectorAll('[data-w]'), function(x){ x.classList.remove('right', 'wrong'); });
+          b.classList.add(ok ? 'right' : 'wrong');
+          box.querySelector('.rail-wrap').hidden = false;
+          setRail(r, [{ key: 'm', n: ch.mia.sharers, slot: 0, wholePct: W, label: 'Mia' }, { key: 'l', n: ch.leo.sharers, slot: 1, cls: 'blue', label: 'Leo' }]);
+          if (ok){ markDone(); feedback(true, 'Leo! Usually ' + fr(1, ch.mia.sharers) + ' beats ' + fr(1, ch.leo.sharers) + ', but only when it’s the <strong>same whole</strong>. Mia’s bar is tiny, so her half is small.'); }
+          else feedback(false, 'Line them up on the ruler: Mia’s piece is shorter. Her whole bar was tiny! The rule only works for the same whole. Try again.');
+        });
+      });
+    }
+  ];
+  function renderCh(){
+    renderers[cur](M.challenges[cur]);
+    paintDots();
+    $('prevCh').disabled = cur === 0;
+    $('nextCh').disabled = cur === 4;
+  }
+  $('prevCh').addEventListener('click', function(){ cur = Math.max(0, cur - 1); renderCh(); });
+  $('nextCh').addEventListener('click', function(){ cur = Math.min(4, cur + 1); renderCh(); });
+
+  renderStep();
+  renderCh();
+})();
+</script>
+</body>
+</html>

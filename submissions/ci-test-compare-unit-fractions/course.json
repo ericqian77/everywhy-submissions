@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "slug": "ci-test-compare-unit-fractions",
+  "topic": "compare-unit-fractions",
+  "title": "Why is 1/8 smaller than 1/3?",
+  "summary": "Share one snack bar with 3 friends, then with 8. Line the pieces up on a ruler and bust the trap: a bigger bottom number means more sharers, so a smaller share.",
+  "tag": "math",
+  "level": "kids",
+  "lang": "en",
+  "accent": "#E8543A",
+  "author": "ci-test",
+  "license": "CC BY-SA 4.0",
+  "prerequisites": null,
+  "age_range": null,
+  "grades": [
+    4
+  ],
+  "concepts": [
+    "math.fraction.compare-unit"
+  ],
+  "duration": "6 min",
+  "guess": {
+    "q": "Which is the bigger piece of the same snack bar?",
+    "options": [
+      "1/8",
+      "1/3"
+    ],
+    "answer": 1,
+    "why": "A bigger bottom number means more people sharing, so each piece is smaller."
+  },
+  "requested_by": null
+}
